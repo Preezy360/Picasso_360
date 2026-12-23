@@ -36,6 +36,21 @@ Remember to update `.env` with your shop's domain and Storefront API token!
 npm run build
 ```
 
+## AI market and Workspace integrations
+
+The repository includes an MCP configuration at `.github/copilot-mcp.yml`:
+
+- Binance market data: public candle, ticker, and order-book tools.
+- Binance account/trading tools: requires `BINANCE_API_KEY` and `BINANCE_API_SECRET`.
+- Google Workspace: Gmail, Calendar, Drive, and Docs tools require a Google OAuth desktop client.
+
+Use repository Actions/Agents secrets for credentials; never commit API keys or OAuth
+tokens. The Google setup requires an OAuth consent screen and a user sign-in, so it
+must be completed interactively with the Google account `preezy360@gmail.com`.
+
+Live public market data is available at `/api/bitcoin-market`.
+Live finance news is available at `/api/finance-news`.
+
 ## Local development
 
 ```bash
