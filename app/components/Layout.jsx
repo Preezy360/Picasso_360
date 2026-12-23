@@ -137,6 +137,13 @@ function MenuMobileNav({menu, onClose}) {
           </Link>
         </span>
       ))}
+      <span className="block">
+        <Link to="/bitcoin-lab" onClick={onClose} className="pb-1">
+          <Text as="span" size="copy">
+            Bitcoin Lab
+          </Text>
+        </Link>
+      </span>
     </nav>
   );
 }
@@ -240,6 +247,9 @@ function DesktopHeader({isHome, menu, openCart, title}) {
               {item.title}
             </Link>
           ))}
+          <Link to="/bitcoin-lab" prefetch="intent">
+            Bitcoin Lab
+          </Link>
         </nav>
       </div>
       <div className="flex items-center gap-1">
