@@ -22,7 +22,7 @@ Hydrogen is Shopify’s stack for headless commerce. Hydrogen is designed to dov
 
 **Requirements:**
 
-- Node.js version 16.14.0 or higher
+- Node.js version 20 or higher
 
 ```bash
 npm create @shopify/hydrogen@latest -- --template demo-store
@@ -38,15 +38,35 @@ npm run build
 
 ## AI market and Workspace integrations
 
-The repository includes an MCP configuration at `.github/copilot-mcp.yml`:
+The repository includes a read-only MCP server at `mcp/market-data-server.mjs` for
+Binance candles and recent finance headlines. It does not need API credentials and
+does not expose trading tools.
 
-- Binance market data: public candle, ticker, and order-book tools.
-- Binance account/trading tools: requires `BINANCE_API_KEY` and `BINANCE_API_SECRET`.
-- Google Workspace: Gmail, Calendar, Drive, and Docs tools require a Google OAuth desktop client.
+To enable it for Copilot cloud agent, open repository **Settings → Copilot → MCP
+servers**, paste this JSON configuration, and save:
 
-Use repository Actions/Agents secrets for credentials; never commit API keys or OAuth
-tokens. The Google setup requires an OAuth consent screen and a user sign-in, so it
-must be completed interactively with the Google account `preezy360@gmail.com`.
+```json
+{
+  "mcpServers": {
+    "picasso-market-data": {
+      "type": "local",
+      "command": "node",
+      "args": ["mcp/market-data-server.mjs"],
+      "tools": ["get_binance_candles", "get_finance_news"]
+    }
+  }
+}
+```
+
+GitHub stores this configuration in repository settings; it is not loaded from a
+configuration file in the repository. Copilot cloud agent can invoke enabled MCP
+tools autonomously, so this server deliberately exposes only public, read-only data.
+
+Google Workspace account linking requires interactive Google OAuth. Copilot cloud
+agent repository MCP settings do not support remote OAuth servers, and personal MCP
+servers support key-based authentication only. Connect Google Workspace from a local
+MCP-compatible IDE/client that can complete the OAuth sign-in instead. Never commit
+OAuth tokens, client secrets, or Binance API credentials.
 
 Live public market data is available at `/api/bitcoin-market`.
 Live finance news is available at `/api/finance-news`.
